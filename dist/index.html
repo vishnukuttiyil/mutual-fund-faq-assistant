@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nwZtcPcoH+pjwmUaxNAn/7eqBtaz665AyqcS/oyzsps='; style-src 'sha256-n5RyzoriBYetIZ/WQCCQgmcOQHrSlTw+3cscCsowTsE='; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mutual Fund Fact Desk</title><style>:root{font:16px/1.55 system-ui,sans-serif;color:#12352e;background:#f2f7f4;--dark:#102f28;--muted:#486359;--border:#cbded4;--green:#1c5949}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#fbfdfc;border-bottom:1px solid var(--border)}
+.top,main{width:min(100% - 2.25rem,46rem);margin:auto}
+.top{padding:1rem 0;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{font-weight:750;text-decoration:none;color:var(--dark)}
+.top span{color:var(--muted);font-size:.875rem}
+main{padding:3.6rem 0 2rem}
+.scope{font-size:.875rem;font-weight:750;color:var(--green);letter-spacing:.045em;text-transform:uppercase}
+h1{font-size:clamp(2.8rem,8vw,5rem);line-height:.99;letter-spacing:-.068em;margin:.65rem 0 1rem;color:var(--dark)}
+.welcome{color:var(--muted);max-width:35rem;margin:0 0 1.75rem}
+.desk{padding:clamp(1rem,4vw,1.7rem);border:1px solid var(--border);border-radius:1.1rem;background:#fff;box-shadow:0 .75rem 2rem #173b2d0b}
+label,h2{font-size:.95rem;font-weight:750}
+.entry{display:flex;gap:.6rem;margin:.4rem 0}
+input{width:100%;min-width:0;border:1px solid #839c8f;border-radius:.55rem;padding:.65rem .8rem;background:#fff;color:var(--dark);font:inherit}
+button{font:inherit;cursor:pointer}
+button[type=submit]{border:0;border-radius:.55rem;padding:.65rem 1.25rem;background:var(--green);color:#fff;font-weight:750}
+button:hover{filter:brightness(.95)}
+:focus-visible{outline:3px solid #056b85;outline-offset:3px}
+#privacy,.alert{font-size:.875rem;color:var(--muted);margin:.4rem 0}
+.alert:empty{display:none}
+.examples{border-top:1px solid #e0ebe4;margin-top:1.2rem}
+.examples h2{margin:1rem 0 .5rem}
+#examples{display:flex;flex-wrap:wrap;gap:.45rem}
+#examples button{border:1px solid var(--border);border-radius:.5rem;color:var(--green);background:#f5faf7;padding:.45rem .65rem;text-align:left;font-size:.875rem}
+.result{margin-top:1.2rem;border:1px solid #b9d5c7;border-radius:.75rem;padding:1rem;background:#edf7f1}
+.result h2,.result p{margin:0 0 .6rem}
+.result a{color:#155543;font-weight:700;overflow-wrap:anywhere}
+.result small{display:block;margin-top:.4rem;color:var(--muted);font-size:.8125rem}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;margin-top:1.1rem;font-size:.875rem;color:var(--muted)}
+@media(max-width:480px){main{padding-top:2.4rem}.top span{text-align:right}}
+</style>
+
+</head><body>
+<header><div class="top"><a class="brand" href="./">Mutual Fund Fact Desk</a><span>Groww product study</span></div></header>
+<main>
+<div class="scope">HDFC Mutual Fund</div>
+<h1>Mutual fund facts,<br>with a source.</h1>
+<p class="welcome">Welcome. Ask about HDFC Large Cap, Flexi Cap or ELSS Tax Saver, or find out how to request a statement.</p>
+<section class="desk" aria-label="FAQ assistant">
+<form><label for="question">Your question</label><div class="entry">
+<input id="question" type="text" required maxlength="250" autocomplete="off" spellcheck="false" placeholder="Ask a factual question" aria-describedby="privacy">
+<button type="submit">Ask</button></div>
+<p id="privacy">Keep personal details out of your question.</p>
+<p id="input-alert" role="alert" class="alert"></p>
+</form>
+<div class="examples"><h2>Try asking</h2><div id="examples"></div></div>
+<div id="result" class="result" aria-live="polite" tabindex="-1" hidden></div>
+</section>
+<footer><strong>Facts-only. No investment advice.</strong><span>Independent NextLeap prototype</span></footer>
+</main>
+<script>const h = 'https://www.hdfcfund.com';
+const f = 'https://files.hdfcfund.com/s3fs-public';
+const a = 'https://www.amfiindia.com';
+const scheme = (slug, plan) => h + '/explore/mutual-funds/' + slug + '/' + plan;
+const sources = {
+  ld: ['HDFC Large Cap Fund, Direct', scheme('hdfc-large-cap-fund','direct'), 'TER, benchmark, exit load, minimum SIP'],
+  lr: ['HDFC Large Cap Fund, Regular', scheme('hdfc-large-cap-fund','regular'), 'Regular TER'],
+  fd: ['HDFC Flexi Cap Fund, Direct', scheme('hdfc-flexi-cap-fund','direct'), 'TER, benchmark, exit load, minimum SIP'],
+  fr: ['HDFC Flexi Cap Fund, Regular', scheme('hdfc-flexi-cap-fund','regular'), 'Regular TER'],
+  ed: ['HDFC ELSS Tax Saver Fund, Direct', scheme('hdfc-elss-tax-saver-fund','direct'), 'TER, benchmark, SIP, lock-in, exit load and Riskometer'],
+  er: ['HDFC ELSS Tax Saver Fund, Regular', scheme('hdfc-elss-tax-saver-fund','regular'), 'Regular TER'],
+  lf: ['HDFC Large Cap Fund, November fund facts', f + '/Others/2026-11/Fund%20Facts%20-%20HDFC%20Large%20Cap%20Fund.pdf?VersionId=7K6xqRQTU5GR667hUSvgZgQjQQK8o_vY#page=2', 'Riskometer and Large Cap factsheet'],
+  ff: ['HDFC Flexi Cap Fund, November fund facts', f + '/Others/2026-11/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund.pdf?VersionId=PRITE6YNNo.dx6_J__KRxu3Ol9zgm_Ws#page=3', 'Riskometer and Flexi Cap factsheet'],
+  index: ['HDFC Mutual Fund factsheets', h + '/mutual-funds/factsheets', 'Official factsheet index'],
+  ter: ['HDFC Mutual Fund TER reports', h + '/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/reports', 'Current TER disclosure reports'],
+  changes: ['HDFC Mutual Fund TER notices', h + '/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/notices', 'Expense-change notices'],
+  statements: ['HDFC Mutual Fund Request Statement', h + '/services/additional-info/request-statement', 'Capital-gains and account statement routes'],
+  cas: ['AMFI Consolidated Account Statement', a + '/online-center/download-cas', 'Electronic CAS process'],
+  plans: ['AMFI Direct Plan explainer', a + '/investor/knowledge-center-info?zoneName=DirectPlan', 'Direct and Regular plan education'],
+  fees: ['AMFI Total Expense Ratio explainer', a + '/investor/knowledge-center-info?zoneName=expenseRatio', 'Definition of TER'],
+  risk: ['SEBI Investor Riskometer guide', 'https://investor.sebi.gov.in/riskometer.html', 'Riskometer and investing education'],
+  kim: ['HDFC Key Information Memorandum index', h + '/mutual-funds/fund-documents/kim', 'KIM document lookup'],
+  sid: ['HDFC Scheme Information Document index', h + '/mutual-funds/fund-documents/sid', 'SID document lookup'],
+  ek: ['HDFC ELSS Tax Saver KIM, 25 Nov 2026', f + '/KIM/2026-11/KIM_HDFC%20ELSS%20-%20Tax%20Saver%20Fund%20dated%20November%2025%2C%202026.pdf?VersionId=jusR0.yTxErEAffHZFY1oWzaCjI.yq8x', 'ELSS KIM lookup'],
+};
+const schemes = [
+  {name:'HDFC Large Cap Fund', match:/\blarge[ -]?cap\b/, direct:'ld', regular:'lr', facts:'lf', sip:100, benchmark:'NIFTY 100 Total Return Index (TRI)', expenses:{Direct:'1.00%',Regular:'1.56%'}},
+  {name:'HDFC Flexi Cap Fund', match:/\bflexi[ -]?cap\b/, direct:'fd', regular:'fr', facts:'ff', sip:100, benchmark:'NIFTY 500 Total Returns Index (TRI)', expenses:{Direct:'0.74%',Regular:'1.34%'}},
+  {name:'HDFC ELSS Tax Saver Fund', match:/\b(elss|tax[ -]?sav(?:er|ing))\b/, direct:'ed', regular:'er', facts:'index', kim:'ek', sip:500, benchmark:'NIFTY 500 Total Returns Index (TRI)', expenses:{Direct:'1.18%',Regular:'1.75%'}, elss:true},
+];
+const checked = '6 December 2026';
+const disclaimer = 'Facts-only. No investment advice.';
+const examples = [
+  'What is the minimum SIP for HDFC Flexi Cap Fund?',
+  'What is the exit load for HDFC Large Cap Fund?',
+  'How do I download a capital-gains statement?',
+];
+const records = schemes.flatMap(s => {
+  const records = [
+    ['sip', s.direct, 'The minimum SIP for ' + s.name + ' is ₹' + s.sip + '.'],
+    ['benchmark', s.direct, s.name + ' uses the ' + s.benchmark + ' as its benchmark.'],
+    ['risk', s.elss ? s.direct : s.facts, 'The published Riskometer for ' + s.name + ' shows Very High risk.'],
+    ['exit', s.direct, s.elss ? s.name + ' lists no exit load and has a three-year lock-in.' :
+      s.name + ' charges a 1% exit load on units redeemed or switched out within one year of allotment. HDFC lists no exit load after one year.'],
+    ['lock', s.direct, s.elss ? 'Units of ' + s.name + ' are subject to a three-year lock-in.' : 'The scheme page lists no lock-in for ' + s.name + '.'],
+  ];
+  for (const plan of ['Direct','Regular']) {
+    records.push(['ter-' + plan, s[plan.toLowerCase()], 'HDFC lists a total expense ratio of ' +
+      s.expenses[plan] + ' for the ' + plan + ' Plan of ' + s.name + ' in the checked snapshot.']);
+  }
+  return records.map(([topic, source, answer]) => ({scheme:s.name, topic, source, answer}));
+});
+if (typeof module !== 'undefined') module.exports = {sources,schemes,records,examples,checked,disclaimer};
+
+const db = typeof module === 'undefined' ? {sources, schemes, records, checked} : require('./corpus.js');
+
+function includesPrivateData(input) {
+  if (/\b\d{4,}\b/.test(input)) return true;
+  const compact = input.replace(/[ ._-]/g, '');
+  return /@|\b[A-Z]{5}[0-9]{4}[A-Z]\b/i.test(input)
+    || /\d(?:[\s().+-]*\d){5,}/.test(input)
+    || /[A-Z]{5}\d{4}[A-Z]/i.test(compact)
+    || /\b(?:otp|one[- ]time password|verification code|pin|passcode)\b.{0,30}\d/i.test(input)
+    || /\b(?:account|folio|aadh?aar|pan|mobile|phone|email)\s*(?:number|no\.?|id)?\s*(?:is|:|=)\s*\w+/i.test(input);
+}
+
+function lookup(input) {
+  const reply = (type, source, answer) => ({type, answer, source:db.sources[source], checked:db.checked});
+  if (includesPrivateData(input)) {
+    return reply('Privacy', 'statements', 'Please leave personal identifiers out of the question. You can ask how to request a statement using the official HDFC instructions.');
+  }
+  const q = input.toLowerCase().normalize('NFKC').replace(/[–—]/g, '-').replace(/’/g, "'");
+  const found = db.schemes.filter(s => s.match.test(q));
+  const s = found[0];
+  const otherIssuer = /\b(?:sbi|icici|axis|nippon|quant|kotak|ppfas|parag|uti|mirae|tata|motilal|aditya|bandhan|invesco|franklin|canara|dsp|edelweiss|hsbc)\b/.test(q);
+  if (otherIssuer) return reply('Clarification','index','This desk covers HDFC Large Cap, HDFC Flexi Cap and HDFC ELSS Tax Saver. Please choose one of these schemes.');
+  if (/\b(?:worth|advisable|suggest|suggestion|recommend|recommendation|portfolio|suitable|suitability|best|better|prefer|safe for me|good for me)\b|\bshould (?:i|we)\b|\b(?:what|where|which|how much).{0,38}\b(?:buy|invest|sell|switch|redeem|allocate)\b|^\s*(?:buy|sell|switch|invest)\b/.test(q)) {
+    return reply('Facts-only', 'risk', 'I can share published scheme facts. For guidance on how scheme risk is described, see SEBI’s Riskometer guide.');
+  }
+  if (/\b(?:returns?|performance|cagr|xirr|alpha|outperform|underperform|profit|forecast)\b/.test(q) && !/\bbenchmark\b/.test(q.replace(/total returns? index/g,'')) ||
+      /\b(?:compare|calculate|show|what|how).{0,40}\b(?:returns?|performance)\b/.test(q.replace(/total returns? index/g,''))) {
+    return reply('Facts-only', found.length === 1 ? s.facts : 'index', 'I can point you to the official factsheet for published performance information. This assistant does not calculate or compare returns.');
+  }
+  if (/\b(?:capital[ -]?gains?|tax document|tax statement|tax report)\b/.test(q) && /\b(?:statement|download|report|document|get|request)\b/.test(q)) {
+    return reply('Statement guide', 'statements', 'Open HDFC Mutual Fund’s Request Statement page and choose Capital Gains Statement to continue on its official service.');
+  }
+  if (/\b(?:consolidated account statement|cas|e-cas)\b/.test(q)) return reply('Statement guide','cas','Open AMFI’s Download CAS page and follow the e-CAS option for a consolidated statement across mutual funds.');
+  if (/\b(?:account|mutual fund|transaction|folio)?\s*statements?\b/.test(q)) return reply('Statement guide','statements','Open HDFC Mutual Fund’s Request Statement page and select the account statement option.');
+  if (/\b(?:ter notice|expense (?:ratio )?change notice|fee change notice)\b/.test(q)) return reply('Official disclosure','changes','HDFC Mutual Fund publishes scheme expense-change notices on its TER notices page.');
+  if (/\b(?:current|latest|today|live)\b/.test(q) && /\b(?:ter|expense ratio)\b/.test(q)) return reply('Official disclosure','ter','For the current figure, open HDFC Mutual Fund’s TER reports and check the relevant scheme and plan. The prototype contains a checked snapshot.');
+  if (/\b(?:factsheet|facts sheet)\b/.test(q)) return reply('Official document',s?.facts ?? 'index','Use this HDFC Mutual Fund source to open the published factsheet.');
+  if (/\b(?:kim|key information memorandum)\b/.test(q)) return reply('Official document',s?.kim ?? 'kim','Use this HDFC Mutual Fund source to find the Key Information Memorandum.');
+  if (/\b(?:sid|scheme information document)\b/.test(q)) return reply('Official document',s?.sid ?? 'sid','Use this HDFC Mutual Fund source to find the Scheme Information Document.');
+  const topics = [
+    ['ter', /\b(?:ter|expense[ -]?ratio|management (?:fee|charge)|annual fees)\b/],
+    ['sip', /(?:minimum|min\b|lowest|smallest|least|starting).{0,45}(?:sip|monthly|instal+l?ment|systematic investment plan)|(?:sip|systematic investment plan).{0,45}(?:minimum|min\b|start at)/],
+    ['exit', /\b(?:exit[ -]?load|redemption (?:fee|charge)|exit (?:fee|charge)|withdrawal fee)\b/],
+    ['lock', /\b(?:lock[ -]?in|locked in|holding period)\b/],
+    ['benchmark', /\b(?:benchmark|tracked index)\b/],
+    ['risk', /\b(?:risk[ -]?o[ -]?meter|risk level|risk rating|risk category|risk band|how risky)\b/],
+  ].filter(([,re]) => re.test(q)).map(([topic]) => topic);
+  if (!s && /\bdirect\b/.test(q) && /\bregular\b/.test(q)) return reply('Published fact','plans','Direct and Regular are plans of the same scheme with a common portfolio and fund manager, but they have separate expense ratios and NAVs.');
+  if (!s && topics.includes('ter') && /^(?:what (?:is|does)|define|explain|meaning)/.test(q) && !/\b(?:fund|scheme)\b/.test(q)) return reply('Published fact','fees','The total expense ratio is the cost of running and managing a mutual fund scheme, expressed as a percentage of its assets.');
+  if (!s && topics.includes('risk') && /^(?:what (?:is|does)|define|explain)/.test(q) && !/\b(?:fund|scheme)\b/.test(q)) return reply('Published fact','risk','The Riskometer is SEBI’s scale for displaying a mutual fund scheme’s risk level.');
+  if (found.length !== 1 || topics.length !== 1 ||
+      /\b(?:sbi|icici|axis|nippon|quant|kotak|ppfas|parag|uti|mirae|small cap|mid cap)\b/.test(q)) {
+    return reply('Clarification','index','Ask about one supported HDFC scheme and one fact at a time: minimum SIP, exit load, lock-in, Riskometer, benchmark or expense ratio.');
+  }
+  const topic = topics[0];
+  const direct = /\bdirect\b/.test(q);
+  const regular = /\bregular\b/.test(q);
+  if (topic === 'ter' && direct === regular) return reply('Clarification','plans','Please specify the Direct or Regular plan so I can cite the correct expense ratio.');
+  const match = db.records.find(r => r.scheme === s.name && r.topic === (topic === 'ter' ? 'ter-' + (direct ? 'Direct' : 'Regular') : topic));
+  return match ? reply('Published fact',match.source,match.answer) :
+    reply('Clarification','index','I could not verify that fact in the corpus. Check the official factsheet index for the scheme.');
+}
+if (typeof module !== 'undefined') module.exports = {lookup,includesPrivateData};
+
+const input = document.querySelector('#question');
+const result = document.querySelector('#result');
+const inputAlert = document.querySelector('#input-alert');
+
+function renderAnswer(question) {
+  const item = lookup(question);
+  input.value = '';
+  inputAlert.textContent = '';
+  const title = document.createElement('h2');
+  title.textContent = item.type;
+  const answer = document.createElement('p');
+  answer.textContent = item.answer;
+  const citation = document.createElement('a');
+  citation.href = item.source[1];
+  citation.textContent = 'Source: ' + item.source[0];
+  citation.target = '_blank';
+  citation.rel = 'noopener noreferrer';
+  const timestamp = document.createElement('small');
+  timestamp.textContent = 'Last updated from sources: ' + item.checked;
+  result.replaceChildren(title, answer, citation, timestamp);
+  result.hidden = false;
+  result.focus();
+}
+
+input.addEventListener('input', () => {
+  if (includesPrivateData(input.value)) {
+    renderAnswer(input.value);
+    input.focus();
+    inputAlert.textContent = 'Personal details were cleared.';
+  }
+});
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (input.value.trim()) renderAnswer(input.value.trim());
+});
+for (const example of examples) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = example;
+  button.addEventListener('click', () => renderAnswer(example));
+  document.querySelector('#examples').append(button);
+}
+</script></body></html>

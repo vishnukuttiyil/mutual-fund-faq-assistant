@@ -1,0 +1,20 @@
+source_id,publisher,title,url,corpus_use,last_checked
+ld,HDFC Mutual Fund,"HDFC Large Cap Fund, Direct",https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct,"TER, benchmark, exit load, minimum SIP",2026-12-06
+lr,HDFC Mutual Fund,"HDFC Large Cap Fund, Regular",https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/regular,Regular TER,2026-12-06
+fd,HDFC Mutual Fund,"HDFC Flexi Cap Fund, Direct",https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct,"TER, benchmark, exit load, minimum SIP",2026-12-06
+fr,HDFC Mutual Fund,"HDFC Flexi Cap Fund, Regular",https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/regular,Regular TER,2026-12-06
+ed,HDFC Mutual Fund,"HDFC ELSS Tax Saver Fund, Direct",https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/direct,"TER, benchmark, SIP, lock-in, exit load and Riskometer",2026-12-06
+er,HDFC Mutual Fund,"HDFC ELSS Tax Saver Fund, Regular",https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver-fund/regular,Regular TER,2026-12-06
+lf,HDFC Mutual Fund,"HDFC Large Cap Fund, November fund facts",https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Large%20Cap%20Fund.pdf?VersionId=7K6xqRQTU5GR667hUSvgZgQjQQK8o_vY#page=2,Riskometer and Large Cap factsheet,2026-12-06
+ff,HDFC Mutual Fund,"HDFC Flexi Cap Fund, November fund facts",https://files.hdfcfund.com/s3fs-public/Others/2026-11/Fund%20Facts%20-%20HDFC%20Flexi%20Cap%20Fund.pdf?VersionId=PRITE6YNNo.dx6_J__KRxu3Ol9zgm_Ws#page=3,Riskometer and Flexi Cap factsheet,2026-12-06
+index,HDFC Mutual Fund,HDFC Mutual Fund factsheets,https://www.hdfcfund.com/mutual-funds/factsheets,Official factsheet index,2026-12-06
+ter,HDFC Mutual Fund,HDFC Mutual Fund TER reports,https://www.hdfcfund.com/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/reports,Current TER disclosure reports,2026-12-06
+changes,HDFC Mutual Fund,HDFC Mutual Fund TER notices,https://www.hdfcfund.com/statutory-disclosure/total-expense-ratio-of-mutual-fund-schemes/notices,Expense-change notices,2026-12-06
+statements,HDFC Mutual Fund,HDFC Mutual Fund Request Statement,https://www.hdfcfund.com/services/additional-info/request-statement,Capital-gains and account statement routes,2026-12-06
+cas,AMFI,AMFI Consolidated Account Statement,https://www.amfiindia.com/online-center/download-cas,Electronic CAS process,2026-12-06
+plans,AMFI,AMFI Direct Plan explainer,https://www.amfiindia.com/investor/knowledge-center-info?zoneName=DirectPlan,Direct and Regular plan education,2026-12-06
+fees,AMFI,AMFI Total Expense Ratio explainer,https://www.amfiindia.com/investor/knowledge-center-info?zoneName=expenseRatio,Definition of TER,2026-12-06
+risk,SEBI,SEBI Investor Riskometer guide,https://investor.sebi.gov.in/riskometer.html,Riskometer and investing education,2026-12-06
+kim,HDFC Mutual Fund,HDFC Key Information Memorandum index,https://www.hdfcfund.com/mutual-funds/fund-documents/kim,KIM document lookup,2026-12-06
+sid,HDFC Mutual Fund,HDFC Scheme Information Document index,https://www.hdfcfund.com/mutual-funds/fund-documents/sid,SID document lookup,2026-12-06
+ek,HDFC Mutual Fund,"HDFC ELSS Tax Saver KIM, 25 Nov 2026",https://files.hdfcfund.com/s3fs-public/KIM/2026-11/KIM_HDFC%20ELSS%20-%20Tax%20Saver%20Fund%20dated%20November%2025%2C%202026.pdf?VersionId=jusR0.yTxErEAffHZFY1oWzaCjI.yq8x,ELSS KIM lookup,2026-12-06
