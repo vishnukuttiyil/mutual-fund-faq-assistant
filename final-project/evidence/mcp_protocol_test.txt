@@ -1,0 +1,1 @@
+PASS: actual local MCP stdio client/server; rejection makes no files; approval appends Markdown and creates .eml
