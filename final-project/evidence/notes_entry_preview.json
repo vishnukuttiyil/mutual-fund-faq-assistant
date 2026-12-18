@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-18",
+  "top_themes": [
+    {
+      "theme": "Pricing & charges",
+      "count": 3
+    },
+    {
+      "theme": "Payments & settlement",
+      "count": 3
+    },
+    {
+      "theme": "Trading features & usability",
+      "count": 3
+    }
+  ],
+  "weekly_pulse": "WEEKLY PRODUCT PULSE — GROWW\nWeek ending 18 December 2026\n\nTop themes: Pricing & charges (3/12); Payments & settlement (3/12); Trading features & usability (3/12).\n\nEvidence:\n• “charge only once for both buy and sell” (R01, Google Play, 2026-12-14)\n• “It has been 15 days since money has been deducted from my bank account.” (R04, Trustpilot, 2026-11-26)\n• “the F&O lot purchase limit is a major drawback” (R12, Google Play, 2026-11-20)\n\nKey observation: Multiple users question per-order brokerage, particularly separate buy/sell costs and small orders. This signals unclear cost expectations, not proof of incorrect charges.\n\nAction ideas:\n1. Clarify the total estimated charges before order confirmation.\n2. Add transaction milestones and clear expected settlement times.\n3. Prioritize requested controls and usability improvements after validating demand.\n\nMethod: 12 public feedback items in a 12-week sampling window; one primary theme per review. Small, non-representative sample; no claim of week-on-week change.",
+  "identified_fee_issue": "Equity brokerage charged per executed order (buy and sell separately)",
+  "explanation_bullets": [
+    "Brokerage is Groww’s processing fee for an executed stock order; a buy and a sell are separate orders.",
+    "For standard Indian equity orders (delivery or intraday), brokerage is calculated at 0.1% of order value, capped at ₹20 per executed order.",
+    "If that calculation is below ₹5, the applicable minimum is the lesser of ₹5 and 2.5% of trade value.",
+    "Example: a ₹10,000 buy and a ₹10,000 sell incur ₹10 brokerage each, or ₹20 total before other charges.",
+    "Applicable taxes, exchange fees and delivery-sale DP fees are separate; the ₹20 cap is on standard brokerage, not the total cost.",
+    "Special routes and categories can differ: UPI Mandate balance orders are listed at 1% without a cap. Check the current tariff and calculator for the actual order."
+  ],
+  "source_links": [
+    "https://groww.in/pricing",
+    "https://groww.in/help/stocks%2C-f%26o-%26-ipo/searchable/how-much-is-the-brokerage"
+  ],
+  "last_checked": "2026-12-18"
+}
