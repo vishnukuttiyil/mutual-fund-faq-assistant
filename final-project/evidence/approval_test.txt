@@ -1,0 +1,2 @@
+PASS: 12 CSV rows read; 5 themes; 3 brokerage feedback items; 3 verbatim excerpts; <=250 words; 6 bullets; pre-approval writes blocked; approved writes recorded locally; duplicate run not repeated; unsupported fee signal gated.
+Notes & Gmail adapters simulated; this is a test receipt, not external service evidence.
